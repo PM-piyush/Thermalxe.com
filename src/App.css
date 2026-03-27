@@ -1,38 +1,34 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --fire-orange: #E8593C;
+  --brand-navy: #052c65;
+  --text-dim: #6B6763;
+  --bg-light: #F7F5F2;
+  --white: #ffffff;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; overflow-x: hidden; background: var(--white); color: var(--brand-navy); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f0ede8; }
+::-webkit-scrollbar-thumb { background: var(--fire-orange); border-radius: 3px; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
+/* Navbar */
+.nav-bar { position: fixed; top: 0; width: 100%; z-index: 1000; transition: all 0.3s ease; padding: 20px 40px; display: flex; justify-content: center; }
+.nav-bar.scrolled { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 12px 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.nav-content { max-width: 1200px; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.nav-links { display: flex; gap: 30px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--brand-navy); font-weight: 600; font-size: 14px; }
 
-.App-link {
-  color: #61dafb;
-}
+/* Hero */
+.hero { min-height: 100vh; display: flex; align-items: center; padding: 120px 40px 60px; background: radial-gradient(circle at 70% 50%, rgba(232, 89, 60, 0.05) 0%, transparent 50%); }
+.hero-content { max-width: 700px; }
+.hero h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.1; font-weight: 800; margin-bottom: 24px; letter-spacing: -2px; }
+.text-highlight { color: var(--fire-orange); }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* Buttons */
+.btn-primary { background: var(--fire-orange); color: white; padding: 16px 36px; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; transition: transform 0.2s ease; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(232, 89, 60, 0.2); }
